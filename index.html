@@ -1,199 +1,53 @@
 <!doctype html>
-<html lang="bn">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; connect-src 'self' https://text.pollinations.ai https://gen.pollinations.ai; img-src 'self' data:; style-src 'self' 'unsafe-inline';">
+<meta name="theme-color" content="#070b14">
 <title>PersonaPro</title>
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#070b14">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="PersonaPro">
+<link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark}
-*{box-sizing:border-box}
-body{margin:0 auto;max-width:720px;padding:max(12px,env(safe-area-inset-top)) 12px max(24px,env(safe-area-inset-bottom));background:#070b14;color:#e5e7eb;font:17px/1.6 'Hind Siliguri',system-ui,sans-serif}
-h1{margin:0;font-size:1.5rem;color:#f59e0b;flex:1}
-header,nav{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
-button,select,input,textarea{font:inherit;min-height:44px;padding:6px 14px;border-radius:10px;border:1px solid #334155;background:#111a2b;color:inherit;max-width:100%}
-button{cursor:pointer}
-.on{background:#10b981;border-color:#10b981;color:#04130d;font-weight:700}
-:focus-visible{outline:3px solid #f59e0b}
-article,dialog{background:#ffffff0d;backdrop-filter:blur(10px);border:1px solid #ffffff1f;border-radius:16px;padding:16px;margin:12px 0}
-dialog{background:#0f172a;color:inherit;width:min(92vw,460px)}
-p,h3{white-space:pre-line}
-.good{border-left:4px solid #10b981;padding-left:12px}
-.bad{border-left:4px solid #ef4444;padding-left:12px}
-.pose{font-size:2rem;text-align:center}
-.pose small{display:block;font-size:.85rem;color:#f59e0b}
-.wide{display:block;width:100%;text-align:left;margin:8px 0;white-space:pre-line}
-textarea,.full{width:100%}
-.ad{min-height:60px;margin:16px 0;border:1px dashed #475569;display:grid;place-items:center;color:#94a3b8}
+:root{color-scheme:dark}*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:#070b14;color:#e8eef7;font:16px/1.6 system-ui,'Noto Sans Bengali',sans-serif;overflow-wrap:anywhere}
+header{position:sticky;top:0;z-index:2;background:#070b14f2;padding:max(8px,env(safe-area-inset-top)) 12px 8px;border-bottom:1px solid #ffffff22}
+main{max-width:720px;margin:auto;padding:12px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+h1{font-size:20px;margin:0 auto 0 0}h2{font-size:18px}h3{font-size:15px;margin:12px 0 0;color:#f59e0b}
+button,select,input,textarea{font:inherit;min-height:44px;min-width:44px;border-radius:10px;border:1px solid #ffffff44;background:#111a2c;color:inherit;padding:8px 12px}
+input,textarea{width:100%;margin:6px 0}button{cursor:pointer}button:disabled{opacity:.55;cursor:default}
+button.go,[aria-current=page],[aria-pressed=true]{background:#10b981;color:#04110c;border-color:#10b981}
+:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+.card{background:#ffffff0d;border:1px solid #ffffff22;border-radius:18px;padding:14px;margin:12px 0;white-space:pre-wrap}
+.user{margin-left:15%;border-color:#10b981}
+span[lang]+span[lang]::before{content:' / '}.b span{display:block}.b span::before{content:none!important}
+svg{width:100%;height:auto;max-width:420px;display:block;margin:auto}svg text{fill:#e8eef7;font-size:11px;text-anchor:middle}
+progress{width:100%;accent-color:#10b981}
+.opt{display:block;width:100%;margin:8px 0;text-align:left}
+table{width:100%;border-collapse:collapse}th,td{padding:6px;text-align:left;border-bottom:1px solid #ffffff22}tr.me{background:#10b98133}
+.ad{min-height:50px;border:1px dashed #ffffff33;border-radius:10px;margin:10px 0}
+dialog{width:min(92vw,440px);background:#0d1526;color:inherit;border:1px solid #ffffff44;border-radius:18px}
+#toast{position:fixed;bottom:16px;left:12px;right:12px;max-width:420px;margin:auto;padding:12px;border-radius:12px;background:#f59e0b;color:#1a1000;animation:pop .4s}
+@keyframes pop{from{transform:scale(.8)}}@media(prefers-reduced-motion:reduce){#toast{animation:none}}
 </style>
 </head>
 <body>
 <header>
-<h1>PersonaPro</h1>
-<select id="lang" aria-label="Language"><option value="both">EN + বাংলা</option><option value="en">English Only</option><option value="bn">শুধু বাংলা</option></select>
-<button id="me">👤 Login / Save Progress</button>
-<button id="install">📲 Add App</button>
+<div class="row"><h1>PersonaPro</h1><select id="lang" aria-label="Language / ভাষা"><option value="mix">EN + বাংলা</option><option value="en">English Only</option><option value="bn">শুধু বাংলা</option></select></div>
+<div id="stats" class="row"></div>
 </header>
-<div class="ad" id="AD_SLOT_TOP">Ad</div>
-<nav id="tabs" role="tablist"></nav>
-<main id="app"></main>
-<div class="ad" id="AD_SLOT_BOTTOM">Ad</div>
-<dialog id="box"></dialog>
-<script>
-const STAGE=10;
-const PILLARS=[['Communication','যোগাযোগ'],['Boundaries','আত্মসম্মান'],['Psychology','মনস্তত্ত্ব'],['Sales','বিক্রয়']];
-/* Every text is [English, বাংলা]. p = pillar (0-3), st = stage, d = second wrong quiz option. */
-const LESSON_DATABASE=[
-{id:1,p:0,st:1,pose:'🧍 ✋ 💬 🧍‍♀️',tip:['Calm palm, steady eyes','শান্ত হাতের ইশারা, স্থির দৃষ্টি'],
-h:['Mid-presentation, a colleague cuts you off.','প্রেজেন্টেশনের মাঝখানে এক সহকর্মী আপনাকে থামিয়ে দিলেন।'],
-w:['Oh… sorry, go ahead.','ওহ… সরি, আপনি বলুন।'],
-m:['Good point, I’ll come to it. Let me finish this thought first.','ভালো পয়েন্ট, ওটাতে আসছি। আগে এই কথাটা শেষ করে নিই।'],
-d:['Stop interrupting me. It’s rude.','থামাবেন না তো, এটা অভদ্রতা।'],
-why:['Acknowledge first, then keep the floor: calm control without a fight.','আগে স্বীকৃতি, তারপর নিজের কথা: ঝগড়া ছাড়াই শান্ত নিয়ন্ত্রণ।']},
-{id:2,p:1,st:1,pose:'🧍 🤚 💬 🧍',tip:['Relaxed shoulders, open face','ঢিলেঢালা কাঁধ, খোলা মুখভঙ্গি'],
-h:['A friend asks for another loan before repaying the last one.','আগের টাকা ফেরত না দিয়েই বন্ধু আবার ধার চাইছে।'],
-w:['Umm… I’ll try.','উম্ম… দেখি, চেষ্টা করব।'],
-m:['I care about you, but I can’t lend more until the last amount is settled.','তুমি আমার আপন, তবে আগেরটা শোধ না হলে আর ধার দিতে পারব না।'],
-d:['You never pay anyone back, do you?','তুমি তো কারও টাকাই ফেরত দাও না, তাই না?'],
-why:['A clear, factual limit protects both the friendship and your self-respect.','তথ্যভিত্তিক স্পষ্ট সীমা সম্পর্ক ও আত্মসম্মান দুটোই রক্ষা করে।']},
-{id:3,p:2,st:1,pose:'🧍‍♀️ 👂 💭 🧍',tip:['Lean in slightly and listen','একটু ঝুঁকে মন দিয়ে শুনুন'],
-h:['A teammate snaps at you on a stressful day.','চাপের দিনে সহকর্মী হঠাৎ আপনার ওপর রেগে গেলেন।'],
-w:['What’s your problem?','আপনার সমস্যাটা কী?'],
-m:['Sounds like a heavy day. What is most urgent right now?','মনে হচ্ছে আজ খুব চাপ যাচ্ছে। এখন সবচেয়ে জরুরি কোনটা?'],
-d:['Calm down, you’re overreacting.','শান্ত হন, আপনি বাড়াবাড়ি করছেন।'],
-why:['Naming the feeling lowers defensiveness; a question turns to solutions.','অনুভূতিটা বুঝে বললে রাগ কমে; প্রশ্ন আলাপকে সমাধানের দিকে নেয়।']},
-{id:4,p:3,st:1,pose:'🧑‍💼 👐 📦 🧍',tip:['Open palms, equal eye level','খোলা তালু, সমান উচ্চতায় চোখ'],
-h:['A customer says, “It’s too expensive.”','ক্রেতা বললেন, “দাম অনেক বেশি।”'],
-w:['Okay, I’ll give a discount.','ঠিক আছে, ডিসকাউন্ট দিচ্ছি।'],
-m:['I understand. Compared with what? Let’s see what matters most to you.','বুঝতে পারছি। কিসের তুলনায়? আপনার কাছে কোনটা সবচেয়ে জরুরি, দেখি।'],
-d:['Quality costs money. Take it or leave it.','ভালো জিনিসের দাম বেশিই। নিলে নেন।'],
-why:['Exploring the objection reveals the real concern before you give away value.','আপত্তিটা খতিয়ে দেখলে ছাড় দেওয়ার আগেই আসল চিন্তা ধরা পড়ে।']}
-/* ➕ Add lessons 5, 6 ... here (same shape, comma first). 10 per pillar per stage. */
-];
-
-const byId=i=>LESSON_DATABASE.find(l=>l.id===i);
-/* Validates saved or imported data */
-const clean=d=>({done:(d.done||[]).filter(byId),xp:+d.xp||0,streak:+d.streak||0,last:String(d.last||''),
-miss:(d.miss||[]).filter(x=>x&&byId(x.id)&&['w','d'].includes(x.pick)),name:String(d.name||'').slice(0,40),av:String(d.av||'🙂').slice(0,4),lang:['en','bn'].includes(d.lang)?d.lang:'both'});
-let S;try{S=clean(JSON.parse(localStorage.pp||'{}'))}catch{S=clean({})}
-const save=()=>{try{localStorage.pp=JSON.stringify(S)}catch{alert('Storage unavailable')}};
-/* Firebase hook: after firebase.auth().signInWithPopup(provider), sync S here. */
-
-const t=p=>S.lang==='en'?p[0]:S.lang==='bn'?p[1]:p.join('\n');
-const $=i=>document.getElementById(i);
-const h=(g,a={},...k)=>{const e=Object.assign(document.createElement(g),a);e.append(...k.filter(Boolean));return e};
-const btn=(x,f,c='')=>h('button',{textContent:x,onclick:f,className:c});
-const P=(icon,pair,c='')=>h('p',{textContent:icon+' '+t(pair),className:c});
-let tab=0,pillar=0,qi=0,chat=[];
-
-function speak(l){
- if(!('speechSynthesis'in window))return alert('Audio unsupported / অডিও সাপোর্ট নেই');
- speechSynthesis.cancel();
- const i=S.lang==='bn'?1:0,u=new SpeechSynthesisUtterance(l.m[i]);
- u.lang=i?'bn-BD':'en-US';
- u.onerror=e=>{if(!['canceled','interrupted'].includes(e.error))alert('Audio failed. Check volume or voice. / ভলিউম বা ভয়েস দেখুন।')};
- speechSynthesis.speak(u);
-}
-const count=(p,st)=>LESSON_DATABASE.filter(l=>l.p===p&&l.st===st&&S.done.includes(l.id)).length;
-function master(l){
- if(S.done.includes(l.id))return;
- const day=new Date().toDateString(),prev=new Date(Date.now()-864e5).toDateString();
- if(S.last!==day){S.streak=S.last===prev?S.streak+1:1;S.last=day}
- S.done.push(l.id);S.xp+=25;save();render();
- if(count(l.p,l.st)===STAGE)alert('🎉 Stage '+(l.st+1)+' unlocked! / আনলক হয়েছে!');
-}
-function lessons(a){
- a.append(h('nav',{},...PILLARS.map((p,i)=>btn(p[S.lang==='en'?0:1],()=>{pillar=i;render()},i===pillar?'on':''))));
- const last=Math.max(2,...LESSON_DATABASE.map(l=>l.st));
- for(let s=1;s<=last;s++){
-  const open=s===1||count(pillar,s-1)===STAGE;
-  a.append(h('h2',{textContent:`${open?'':'🔒 '}Stage ${s}: ${count(pillar,s)}/${STAGE}`}));
-  if(open)LESSON_DATABASE.filter(l=>l.p===pillar&&l.st===s).forEach(l=>a.append(h('article',{},
-   h('div',{className:'pose'},h('span',{textContent:l.pose,role:'img',ariaLabel:t(l.tip)}),h('small',{textContent:t(l.tip)})),
-   h('h3',{textContent:t(l.h)}),P('❌',l.w,'bad'),P('✅',l.m,'good'),P('💡',l.why),
-   btn('🔊 Listen',()=>speak(l)),' ',
-   btn(S.done.includes(l.id)?'✔ Mastered':'✔ Mark Mastered +25 XP',()=>master(l),'on'))));
- }
- a.append(h('div',{className:'ad',id:'AD_SLOT_MIDDLE',textContent:'Ad'}));
-}
-function quiz(a){
- const l=LESSON_DATABASE[qi%LESSON_DATABASE.length],opts=['m','w','d'].sort(()=>Math.random()-.5);
- a.append(h('article',{},h('h3',{textContent:`👑 ${qi%LESSON_DATABASE.length+1}/${LESSON_DATABASE.length}\n${t(l.h)}`}),
-  ...opts.map(k=>btn(t(l[k]),()=>{
-   S.miss=S.miss.filter(x=>x.id!==l.id);
-   if(k!=='m')S.miss.push({id:l.id,pick:k});
-   save();
-   alert((k==='m'?'✅ ':'❌ Saved to log\n')+t(l.why));
-   if(k==='m')qi++;
-   render();
-  },'wide'))));
-}
-function log(a){
- if(!S.miss.length)a.append(P('📝',['No mistakes saved. Try the Boss Quiz.','কোনো ভুল জমা নেই। Boss Quiz দিন।']));
- S.miss.forEach(x=>{const l=byId(x.id);a.append(h('article',{},
-  P('প্রশ্ন:',l.h),P('❌ আপনার উত্তর:',l[x.pick],'bad'),P('✅ সঠিক উত্তর:',l.m,'good'),P('🧠 কারণ:',l.why),
-  btn('Re-Practice & Clear',()=>{qi=LESSON_DATABASE.indexOf(l);tab=1;render()},'on')))});
-}
-/* AI coach. Keyless legacy endpoint may refuse; a publishable (pk_) key uses the new one. Never ship sk_ keys. */
-async function ask(messages){
- const key=localStorage.getItem('pp_key');
- for(let i=0;i<3;i++){
-  const c=new AbortController(),timer=setTimeout(()=>c.abort(),12000);
-  try{
-   const r=await fetch(key?'https://gen.pollinations.ai/v1/chat/completions':'https://text.pollinations.ai/openai',{method:'POST',signal:c.signal,
-    headers:{'Content-Type':'application/json',...(key&&{Authorization:'Bearer '+key})},body:JSON.stringify({model:'openai',messages})});
-   if(!r.ok)throw Error(r.status);
-   return (await r.json()).choices[0].message.content;
-  }catch(e){if(i===2)throw e;await new Promise(f=>setTimeout(f,1000*2**i))}
-  finally{clearTimeout(timer)}
- }
-}
-function coach(a){
- const sc=h('select',{ariaLabel:'Scenario',className:'full'},...['Job Interview','Sales Pitch','Boundary Setting','Psychology Practice'].map(x=>h('option',{textContent:x})));
- const view=h('div',{ariaLive:'polite'}),inp=h('textarea',{ariaLabel:'Message',rows:3,placeholder:'Type / লিখুন'});
- const draw=()=>view.replaceChildren(...chat.map(m=>h('p',{textContent:(m.role==='user'?'🧑 ':'🎙️ ')+m.content})));
- const sys=()=>`You are a ${sc.value} role-play coach. Stay on this scenario, give short feedback. Reply in ${S.lang==='en'?'English':S.lang==='bn'?'Bengali':'English and Bengali'}.`;
- const send=btn('Send',async()=>{
-  const q=inp.value.trim();if(!q)return;
-  chat.push({role:'user',content:q});inp.value='';send.disabled=true;draw();view.append('…');
-  try{const r=await ask([{role:'system',content:sys()},...chat]);chat.push({role:'assistant',content:r});draw()}
-  catch{chat.pop();inp.value=q;draw();view.append(t(['AI coach is unavailable. Try later, or use a button below.','AI কোচ এখন পাওয়া যাচ্ছে না। পরে চেষ্টা করুন বা নিচের বোতাম ব্যবহার করুন।']))}
-  send.disabled=false;
- },'on');
- const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
- const mic=SR&&btn('🎤',()=>{const r=new SR();r.lang=S.lang==='en'?'en-US':'bn-BD';r.onresult=e=>inp.value=e.results[0][0].transcript;r.onerror=()=>alert('Mic unavailable');r.start()});
- const out=(name,url)=>btn('Open in '+name,()=>{navigator.clipboard?.writeText(sys()+'\n'+(inp.value||chat.map(m=>m.content).join('\n'))).catch(()=>{});window.open(url,'_blank','noopener')});
- const key=h('input',{type:'password',className:'full',placeholder:'Pollinations pk_ key (optional)',ariaLabel:'API key',value:localStorage.getItem('pp_key')||'',onchange:()=>localStorage.setItem('pp_key',key.value.trim())});
- a.append(sc,P('🔒',['Your messages go to a third party (Pollinations.ai).','আপনার বার্তা তৃতীয় পক্ষ Pollinations.ai-এর কাছে যায়।']),view,inp,h('nav',{},send,mic,out('ChatGPT','https://chatgpt.com'),out('Gemini','https://gemini.google.com')),key);
- draw();
-}
-function render(){
- $('tabs').replaceChildren(...['📚 Lessons','👑 Boss Quiz','📝 Mistake Log','🎙️ AI Coach'].map((x,i)=>{const b=btn(x,()=>{tab=i;render()},i===tab?'on':'');b.role='tab';b.ariaSelected=i===tab;return b}));
- $('app').replaceChildren();
- [lessons,quiz,log,coach][tab]($('app'));
-}
-$('lang').value=S.lang;
-$('lang').onchange=e=>{S.lang=e.target.value;save();render()};
-$('me').onclick=()=>{
- const name=h('input',{className:'full',placeholder:'Name / নাম',ariaLabel:'Name',value:S.name}),av=h('input',{className:'full',ariaLabel:'Avatar emoji',value:S.av});
- const code=h('textarea',{rows:4,ariaLabel:'Sync code',placeholder:'Paste code to import'});
- $('box').replaceChildren(h('h3',{textContent:`${S.av} ${S.name}\nXP: ${S.xp}   🔥 Streak: ${S.streak}`}),name,av,
-  btn('Save',()=>{S=clean({...S,name:name.value,av:av.value});save();$('box').close()},'on'),code,
-  btn('Export',()=>{code.value=JSON.stringify(S);code.select()}),
-  btn('Import',()=>{try{const d=JSON.parse(code.value);if(!Array.isArray(d.done))throw 0;S=clean(d);save();$('lang').value=S.lang;$('box').close();render()}catch{alert('Invalid code / ভুল কোড')}}),
-  btn('Close',()=>$('box').close()));
- $('box').showModal();
-};
-let prompt_;
-addEventListener('beforeinstallprompt',e=>{e.preventDefault();prompt_=e});
-$('install').onclick=()=>prompt_?prompt_.prompt():alert('iPhone/iPad: Share → “Add to Home Screen”\nAndroid: browser menu ⋮ → “Install app”');
-if('serviceWorker'in navigator)navigator.serviceWorker.register('service-worker.js').catch(()=>{});
-render();
-</script>
+<main>
+<div class="row"><nav id="nav" class="row" aria-label="Main"></nav><button type="button" id="login"></button></div>
+<div id="AD_SLOT_TOP" class="ad"></div>
+<section id="view"></section>
+<div id="AD_SLOT_MIDDLE" class="ad"></div>
+<div id="AD_SLOT_BOTTOM" class="ad"></div>
+</main>
+<dialog id="dlg" aria-label="Profile"></dialog>
+<div id="toast" role="status" hidden></div>
+<script src="data.js"></script>
+<script src="app.js"></script>
 </body>
 </html>
