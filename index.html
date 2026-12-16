@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CharismaQuest — Learn Smart Communication Like a Game</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Plus Jakarta Sans', 'Hind Siliguri', sans-serif; background-color: #0b0f19; color: #f8fafc; }
+    .bn { font-family: 'Hind Siliguri', sans-serif; }
+    .card-glow { background: linear-gradient(145deg, #131b2e, #0f1626); border: 1px solid rgba(255,255,255,0.08); }
+    .btn-game { transition: all 0.15s ease; box-shadow: 0 4px 0 #047857; }
+    .btn-game:active { transform: translateY(3px); box-shadow: 0 1px 0 #047857; }
+    .btn-gold { transition: all 0.15s ease; box-shadow: 0 4px 0 #b45309; }
+    .btn-gold:active { transform: translateY(3px); box-shadow: 0 1px 0 #b45309; }
+    .goog-te-banner-frame.skiptranslate { display: none !important; }
+    body { top: 0px !important; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- TOP GAMIFIED NAVBAR -->
+  <header class="sticky top-0 z-50 bg-[#0b0f19]/90 backdrop-blur-md border-b border-slate-800 px-4 py-3">
+    <div class="max-w-3xl mx-auto flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-emerald-500 to-teal-400 flex items-center justify-center font-extrabold text-slate-950 text-lg shadow-lg">CQ</div>
+        <div>
+          <h1 class="font-extrabold text-base tracking-tight leading-none text-white">CharismaQuest</h1>
+          <span class="text-[11px] text-emerald-400 font-semibold">100% Free • No Paywall</span>
+        </div>
+      </div>
+
+      <!-- XP, STREAK & LANGUAGE -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <div class="bg-slate-800/90 border border-amber-500/30 px-2.5 py-1 rounded-full flex items-center gap-1 text-xs font-bold text-amber-400">
+          🔥 <span id="streakCount">1</span>
+        </div>
+        <div class="bg-slate-800/90 border border-emerald-500/30 px-2.5 py-1 rounded-full flex items-center gap-1 text-xs font-bold text-emerald-400">
+          ⚡ <span id="xpCount">0</span> XP
+        </div>
+        <select id="langToggle" onchange="changeLang()" class="bg-slate-800 text-xs text-white border border-slate-700 rounded-lg px-2 py-1.5 outline-none">
+          <option value="both">EN + বাংলা</option>
+          <option value="en">English Only</option>
+          <option value="bn">শুধু বাংলা</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTAINER -->
+  <main class="flex-1 max-w-3xl w-full mx-auto px-4 py-6 space-y-6">
+
+    <!-- HOOK BANNER -->
+    <div class="card-glow rounded-2xl p-5 relative overflow-hidden">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span class="inline-block bg-emerald-500/15 text-emerald-400 text-xs font-bold px-3 py-1 rounded-full mb-2">🎮 STORY & GAME MODE</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white leading-snug">
+            Master Real-Life Confidence & Smart Talk
+          </h2>
+          <p class="bn text-sm text-slate-300 mt-1">
+            বোরিং পড়াশোনা নয়—গল্প ও গেমের মতো করে শিখুন কখন, কোথায় এবং কীভাবে স্মার্টলি কথা বলতে হয়। সম্পূর্ণ ফ্রি!
+          </p>
+        </div>
+        <div class="shrink-0">
+          <button onclick="openLeaderboard()" class="w-full sm:w-auto bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs px-4 py-3 rounded-xl btn-gold flex items-center justify-center gap-1.5">
+            🏆 Top Learners
+          </button>
+        </div>
+      </div>
+
+      <!-- DAILY XP PROGRESS BAR -->
+      <div class="mt-4 pt-4 border-t border-slate-800">
+        <div class="flex justify-between text-xs font-bold mb-1.5">
+          <span class="text-slate-400">Daily Goal Progress</span>
+          <span class="text-emerald-400"><span id="dailyDone">0</span> / 10 Quests Today</span>
+        </div>
+        <div class="w-full bg-slate-800 h-3 rounded-full overflow-hidden">
+          <div id="dailyBar" class="bg-gradient-to-r from-emerald-500 to-teal-400 h-full transition-all duration-500" style="width: 0%"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AD PLACEHOLDER TOP (FUTURE MONETIZATION) -->
+    <!-- AD_SLOT_TOP -->
+    <div id="adBannerTop" class="hidden bg-slate-900/60 border border-dashed border-slate-700 rounded-xl p-3 text-center text-xs text-slate-500">
+      Advertisement Space (Ad-Free for Top 3 Leaderboard Champions!)
+    </div>
+
+    <!-- 6-TIER LEVEL SELECTOR (BASIC TO ULTRA PRO MAX) -->
+    <div>
+      <div class="flex items-center justify-between mb-2.5">
+        <h3 class="text-sm font-bold text-slate-300 uppercase tracking-wider">Select Your Level (6 Tiers)</h3>
+        <div id="google_translate_element" class="scale-90 origin-right"></div>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-3 gap-2" id="levelButtons"></div>
+    </div>
+
+    <!-- MODE TABS: STORY CARDS VS BOSS QUIZ -->
+    <div class="flex bg-slate-900 p-1 rounded-xl border border-slate-800">
+      <button id="tabLearn" onclick="switchTab('learn')" class="flex-1 py-2.5 rounded-lg text-sm font-bold bg-emerald-500 text-slate-950 transition">
+        📖 Story Lessons
+      </button>
+      <button id="tabQuiz" onclick="switchTab('quiz')" class="flex-1 py-2.5 rounded-lg text-sm font-bold text-slate-400 hover:text-white transition">
+        ⚔️ Boss Challenge (Quiz)
+      </button>
+    </div>
+
+    <!-- STORY LESSON VIEW -->
+    <div id="learnSection" class="space-y-4"></div>
+
+    <!-- QUIZ CHALLENGE VIEW -->
+    <div id="quizSection" class="hidden card-glow rounded-2xl p-6 space-y-5"></div>
+
+    <!-- AD PLACEHOLDER BOTTOM -->
+    <!-- AD_SLOT_BOTTOM -->
+
+  </main>
+
+  <!-- LEADERBOARD MODAL -->
+  <div id="lbModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-[#131b2e] border border-slate-700 rounded-2xl max-w-md w-full p-5 space-y-4">
+      <div class="flex justify-between items-center">
+        <h3 class="font-extrabold text-lg text-amber-400">🏆 Global Hall of Fame</h3>
+        <button onclick="closeLeaderboard()" class="text-slate-400 hover:text-white text-xl font-bold">&times;</button>
+      </div>
+      <p class="text-xs text-slate-300 bn">বেশি কুইজ খেলে পয়েন্ট অর্জন করুন। টপ ৩ জন চ্যাম্পিয়ন পাবেন স্পেশাল ব্যাজ ও অ্যাড-ফ্রি সুবিধা!</p>
+      <div id="lbList" class="space-y-2"></div>
+      <div class="pt-2 border-t border-slate-800 flex gap-2">
+        <input id="playerNameInput" type="text" placeholder="Enter your name for leaderboard..." class="flex-1 bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white outline-none" />
+        <button onclick="savePlayerName()" class="bg-emerald-500 text-slate-950 font-bold text-xs px-4 py-2 rounded-lg">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-slate-800/80 py-5 px-4 text-center text-xs text-slate-500">
+    <p>CharismaQuest • Free Forever for Learners Worldwide</p>
+  </footer>
+
+  <!-- GOOGLE TRANSLATE SCRIPT -->
+  <script type="text/javascript">
+    function googleTranslateElementInit() {
+      new google.translate.TranslateElement({ pageLanguage: 'en', layout: google.translate.TranslateElement.InlineLayout.SIMPLE }, 'google_translate_element');
+    }
+  </script>
+  <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+  <!-- APP LOGIC & STORY DATABASE -->
+  <script>
+    const levels = [
+      { id: 'basic', name: '1. Basic', tag: 'Starter', color: 'emerald' },
+      { id: 'standard', name: '2. Standard', tag: 'Social', color: 'teal' },
+      { id: 'advance', name: '3. Advance', tag: 'Confident', color: 'cyan' },
+      { id: 'pro', name: '4. Advance Pro', tag: 'Career', color: 'blue' },
+      { id: 'promax', name: '5. Pro Max', tag: 'Persuasion', color: 'indigo' },
+      { id: 'ultrapromax', name: '6. Ultra Pro Max', tag: 'Mastery', color: 'amber' }
+    ];
+
+    const lessons = [
+      {
+        level: 'basic',
+        hook: '🔥 Situation: Meeting someone new without awkward silence',
+        hookBn: '🔥 পরিস্থিতি: নতুন কারো সাথে দেখা হলে জড়তা কাটিয়ে কথা শুরু করা',
+        wrong: '"Hi... uh... how are you?" (Boring & ends quickly)',
+        wrongBn: '"হাই... কেমন আছেন?" (খুব সাধারণ, কথা এখানেই থেমে যায়)',
+        smart: '"Hey! I love your energy today. What’s been the best part of your week so far?"',
+        smartBn: '"হেই! তোমার আজকের এনার্জি দারুণ লাগছে। এই সপ্তাহের সবচেয়ে ভালো মুহূর্ত কোনটা ছিল?"',
+        tip: 'Asking about their "best part" forces their brain to think of something happy and associate that good feeling with you!',
+        tipBn: 'সপ্তাহের সেরা মুহূর্ত জানতে চাইলে তার মস্তিষ্ক ভালো কিছু মনে করে এবং আপনার সাথে কথা বলতে স্বাচ্ছন্দ্য বোধ করে।'
+      },
+      {
+        level: 'basic',
+        hook: '🔥 Situation: When you forget someone’s name',
+        hookBn: '🔥 পরিস্থিতি: কারো নাম ভুলে গেলে বিব্রত না হয়ে সামলানো',
+        wrong: 'Avoiding them or pretending you know their name.',
+        wrongBn: 'তাদের এড়িয়ে চলা বা নাম জানার ভান করা।',
+        smart: '"I’m terrible with names sometimes, remind me of yours again so I lock it in?"',
+        smartBn: '"আমি মাঝে মাঝে নাম ভুলে যাই, তোমার নামটা আরেকবার বলবে যাতে একদম মনে গেঁথে যায়?"',
+        tip: 'Honesty + warmth builds instant trust. People love helping when asked with a smile.',
+        tipBn: 'হাসিমুখে সততা দেখালে মানুষ বিরক্ত না হয়ে বরং খুশি হয়ে নিজের নাম বলে।'
+      },
+      {
+        level: 'standard',
+        hook: '🔥 Situation: Keeping a conversation alive effortlessly',
+        hookBn: '🔥 পরিস্থিতি: কথোপকথন থেমে গেলে সহজেই চালিয়ে নেওয়া',
+        wrong: 'Asking rapid-fire questions like an interview ("Where do you live? What do you do?").',
+        wrongBn: 'ইন্টারভিউয়ের মতো একের পর এক প্রশ্ন করা ("কোথায় থাকেন? কী করেন?")।',
+        smart: '"You mentioned you enjoy traveling—what’s one place that completely surprised you?"',
+        smartBn: '"তুমি বললে ঘুরতে ভালোবাসো—কোন জায়গাটা তোমাকে সবচেয়ে বেশি অবাক করেছে?"',
+        tip: 'Pick one word from their previous sentence and ask a curiosity question about it.',
+        tipBn: 'তাদের আগের কথার যেকোনো একটি শব্দ ধরে কৌতূহলী প্রশ্ন করুন।'
+      },
+      {
+        level: 'advance',
+        hook: '🔥 Situation: Handling disrespect or a rude joke calmly',
+        hookBn: '🔥 পরিস্থিতি: কেউ অপমানজনক বা খোঁচা মেরে কথা বললে শান্তভাবে জবাব দেওয়া',
+        wrong: 'Getting angry, shouting, or looking nervous.',
+        wrongBn: 'রেগে যাওয়া, চিৎকার করা বা ঘাবড়ে যাওয়া।',
+        smart: 'Pause for 2 seconds, look them in the eye, and say: "Are you okay? That sounded pretty harsh."',
+        smartBn: '২ সেকেন্ড চুপ থাকুন, চোখে চোখ রেখে শান্তভাবে বলুন: "তুমি কি ঠিক আছো? কথাটা বেশ রূঢ় শোনাল।"',
+        tip: 'Silence + calm eye contact shifts all the social pressure back onto the rude person.',
+        tipBn: 'নীরবতা এবং শান্ত আই-কন্টাক্ট পুরো চাপটা উল্টো অপমানকারীর ওপর ফিরিয়ে দেয়।'
+      },
+      {
+        level: 'pro',
+        hook: '🔥 Situation: Job Interview — "Tell me about yourself"',
+        hookBn: '🔥 পরিস্থিতি: চাকরির ইন্টারভিউতে নিজের সম্পর্কে স্মার্ট উত্তর দেওয়া',
+        wrong: 'Reciting your entire life history from childhood.',
+        wrongBn: 'ছোটবেলা থেকে শুরু করে জীবনের সব ইতিহাস বলা।',
+        smart: '"I specialize in solving [Problem], recently achieved [Result], and I’m excited to bring that momentum here."',
+        smartBn: '"আমি [সমস্যা] সমাধানে দক্ষ, সম্প্রতি [ফলাফল] অর্জন করেছি, এবং সেই অভিজ্ঞতা এখানে কাজে লাগাতে চাই।"',
+        tip: 'Use the Past → Present → Future formula in under 45 seconds.',
+        tipBn: 'অতীত → বর্তমান → ভবিষ্যৎ এই সূত্রে ৪৫ সেকেন্ডের মধ্যে উত্তর শেষ করুন।'
+      },
+      {
+        level: 'promax',
+        hook: '🔥 Situation: Persuading someone without sounding pushy',
+        hookBn: '🔥 পরিস্থিতি: জোর না করে কাউকে আপনার কথায় রাজি করানো',
+        wrong: '"You have to do this, trust me it’s the best option."',
+        wrongBn: '"তোমাকে এটা করতেই হবে, বিশ্বাস করো এটাই সেরা।"',
+        smart: '"Most people in your shoes choose X because it saves time—how does that sound to you?"',
+        smartBn: '"আপনার অবস্থানে বেশিরভাগ মানুষই এটি বেছে নেয় কারণ এতে সময় বাঁচে—আপনার কাছে কেমন মনে হয়?"',
+        tip: 'Social proof + giving them freedom to choose removes resistance.',
+        tipBn: 'সিদ্ধান্ত নেওয়ার স্বাধীনতা তাদের হাতে ছেড়ে দিলে মানুষ সহজে রাজি হয়।'
+      },
+      {
+        level: 'ultrapromax',
+        hook: '🔥 Situation: Commanding respect the moment you enter a room',
+        hookBn: '🔥 পরিস্থিতি: যেকোনো রুমে প্রবেশের সাথে সাথে সবার সম্মান ও মনোযোগ আকর্ষণ',
+        wrong: 'Walking fast, looking at your phone, shoulders hunched.',
+        wrongBn: 'তাড়াহুড়ো করে হাঁটা, ফোনের দিকে তাকিয়ে থাকা এবং কাঁধ ঝুকিয়ে রাখা।',
+        smart: 'Slow your pace by 20%, keep your chin parallel to the floor, pause at the doorway, and smile warmly.',
+        smartBn: 'হাঁটার গতি ২০% কমান, মাথা সোজা রাখুন, দরজায় ১ সেকেন্ড থেমে চারপাশে তাকিয়ে হালকা হাসুন।',
+        tip: 'High-status people never rush. Calm speed signals total self-control.',
+        tipBn: 'আত্মবিশ্বাসী মানুষেরা কখনো তাড়াহুড়ো করে না। ধীর ও শান্ত গতি আপনার নিয়ন্ত্রণ ক্ষমতা প্রকাশ করে।'
+      }
+    ];
+
+    const quizzes = [
+      {
+        q: 'Someone makes a rude joke about you in front of friends. What is the highest-charisma response?',
+        qBn: 'বন্ধুদের সামনে কেউ আপনাকে নিয়ে বাজে ঠাট্টা করলে সবচেয়ে স্মার্ট প্রতিক্রিয়া কোনটি?',
+        options: [
+          'Insult them back louder / পাল্টা গালি দেওয়া',
+          'Pause 2 seconds, hold calm eye contact, and ask "Are you okay?" / ২ সেকেন্ড চুপ থেকে চোখে চোখ রেখে শান্তভাবে জিজ্ঞাসা করা "তুমি কি ঠিক আছো?"',
+          'Look down and laugh nervously / নিচে তাকিয়ে নার্ভাস হয়ে হাসা'
+        ],
+        answer: 1
+      },
+      {
+        q: 'How do you turn boring small talk into a memorable conversation?',
+        qBn: 'সাধারণ কথোপকথনকে কীভাবে স্মরণীয় করে তুলবেন?',
+        options: [
+          'Ask "What’s been the best part of your week?" / জিজ্ঞাসা করা "এই সপ্তাহের সেরা মুহূর্ত কোনটা ছিল?"',
+          'Talk only about your own achievements / শুধু নিজের সাফল্যের গল্প বলা',
+          'Check your phone while they talk / তারা কথা বলার সময় ফোন চেক করা'
+        ],
+        answer: 0
+      },
+      {
+        q: 'What body language signals Ultra Pro Max confidence when entering a room?',
+        qBn: 'রুমে প্রবেশের সময় কোন বডি ল্যাঙ্গুয়েজ সর্বোচ্চ আত্মবিশ্বাস প্রকাশ করে?',
+        options: [
+          'Rushing straight to a corner seat / দ্রুত গিয়ে কোণার সিটে বসা',
+          'Slowing pace by 20%, head level, pausing briefly with a warm smile / হাঁটার গতি ২০% কমিয়ে, মাথা সোজা রেখে, হালকা হেসে প্রবেশ করা',
+          'Looking at the floor / মেঝের দিকে তাকিয়ে হাঁটা'
+        ],
+        answer: 1
+      }
+    ];
+
+    let state = {
+      level: 'basic',
+      lang: 'both',
+      xp: parseInt(localStorage.getItem('cq_xp') || '0'),
+      done: parseInt(localStorage.getItem('cq_done') || '0'),
+      name: localStorage.getItem('cq_name') || 'You (Champion)',
+      quizIdx: 0
+    };
+
+    function init() {
+      updateStats();
+      renderLevels();
+      renderLessons();
+      renderQuiz();
+    }
+
+    function updateStats() {
+      document.getElementById('xpCount').innerText = state.xp;
+      document.getElementById('dailyDone').innerText = Math.min(state.done, 10);
+      document.getElementById('dailyBar').style.width = Math.min((state.done / 10) * 100, 100) + '%';
+      localStorage.setItem('cq_xp', state.xp);
+      localStorage.setItem('cq_done', state.done);
+    }
+
+    function changeLang() {
+      state.lang = document.getElementById('langToggle').value;
+      renderLessons();
+      renderQuiz();
+    }
+
+    function renderLevels() {
+      const container = document.getElementById('levelButtons');
+      container.innerHTML = levels.map(l => {
+        const active = state.level === l.id;
+        return `
+          <button onclick="selectLevel('${l.id}')" class="p-2.5 rounded-xl border text-left transition ${active ? 'bg-emerald-500/20 border-emerald-400 text-white' : 'bg-slate-900/80 border-slate-800 text-slate-400 hover:border-slate-700'}">
+            <div class="text-xs font-extrabold">${l.name}</div>
+            <div class="text-[10px] uppercase tracking-wider ${active ? 'text-emerald-300' : 'text-slate-500'}">${l.tag}</div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectLevel(id) {
+      state.level = id;
+      renderLevels();
+      renderLessons();
+    }
+
+    function renderLessons() {
+      const filtered = lessons.filter(l => l.level === state.level);
+      const container = document.getElementById('learnSection');
+      container.innerHTML = filtered.map((item, idx) => `
+        <div class="card-glow rounded-2xl p-5 space-y-4">
+          <div class="border-b border-slate-800 pb-3">
+            ${state.lang !== 'bn' ? `<div class="font-bold text-amber-400 text-sm">${item.hook}</div>` : ''}
+            ${state.lang !== 'en' ? `<div class="bn font-semibold text-amber-300/90 text-sm mt-0.5">${item.hookBn}</div>` : ''}
+          </div>
+
+          <div class="bg-rose-950/30 border border-rose-500/20 rounded-xl p-3.5">
+            <div class="text-[11px] font-bold text-rose-400 uppercase mb-1">❌ Weak Approach</div>
+            ${state.lang !== 'bn' ? `<p class="text-sm text-slate-300">${item.wrong}</p>` : ''}
+            ${state.lang !== 'en' ? `<p class="bn text-sm text-slate-400 mt-1">${item.wrongBn}</p>` : ''}
+          </div>
+
+          <div class="bg-emerald-950/30 border border-emerald-500/30 rounded-xl p-3.5">
+            <div class="text-[11px] font-bold text-emerald-400 uppercase mb-1">✅ Charisma Move</div>
+            ${state.lang !== 'bn' ? `<p class="text-base font-bold text-white">${item.smart}</p>` : ''}
+            ${state.lang !== 'en' ? `<p class="bn text-base font-semibold text-emerald-200 mt-1">${item.smartBn}</p>` : ''}
+          </div>
+
+          <div class="bg-slate-900/90 rounded-xl p-3 text-xs text-slate-300">
+            <span class="font-bold text-teal-400">💡 Psychology Secret: </span>
+            ${state.lang !== 'bn' ? `<span>${item.tip}</span>` : ''}
+            ${state.lang !== 'en' ? `<p class="bn text-slate-400 mt-1">${item.tipBn}</p>` : ''}
+          </div>
+
+          <div class="flex gap-2 pt-1">
+            <button onclick="speakText('${item.smart.replace(/'/g, "\\'")}')" class="bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold px-3.5 py-2.5 rounded-xl flex items-center gap-1.5">
+              🔊 Listen
+            </button>
+            <button onclick="completeLesson(this)" class="flex-1 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs py-2.5 rounded-xl btn-game">
+              ✔ Mastered (+25 XP)
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function speakText(txt) {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(txt);
+        u.lang = 'en-US';
+        u.rate = 0.95;
+        window.speechSynthesis.speak(u);
+      }
+    }
+
+    function completeLesson(btn) {
+      state.xp += 25;
+      state.done += 1;
+      updateStats();
+      btn.innerText = '🎉 +25 XP Earned!';
+      btn.disabled = true;
+      btn.classList.add('opacity-70');
+    }
+
+    function switchTab(tab) {
+      document.getElementById('learnSection').classList.toggle('hidden', tab !== 'learn');
+      document.getElementById('quizSection').classList.toggle('hidden', tab !== 'quiz');
+      document.getElementById('tabLearn').className = tab === 'learn' ? 'flex-1 py-2.5 rounded-lg text-sm font-bold bg-emerald-500 text-slate-950 transition' : 'flex-1 py-2.5 rounded-lg text-sm font-bold text-slate-400 hover:text-white transition';
+      document.getElementById('tabQuiz').className = tab === 'quiz' ? 'flex-1 py-2.5 rounded-lg text-sm font-bold bg-emerald-500 text-slate-950 transition' : 'flex-1 py-2.5 rounded-lg text-sm font-bold text-slate-400 hover:text-white transition';
+    }
+
+    function renderQuiz() {
+      const q = quizzes[state.quizIdx % quizzes.length];
+      document.getElementById('quizSection').innerHTML = `
+        <div class="flex justify-between items-center">
+          <span class="text-xs font-extrabold text-amber-400 uppercase">⚔️ Boss Challenge #${(state.quizIdx % quizzes.length) + 1}</span>
+          <span class="text-xs text-slate-400">+50 XP Reward</span>
+        </div>
+        <div>
+          ${state.lang !== 'bn' ? `<h4 class="text-base font-bold text-white">${q.q}</h4>` : ''}
+          ${state.lang !== 'en' ? `<p class="bn text-sm font-semibold text-slate-300 mt-1">${q.qBn}</p>` : ''}
+        </div>
+        <div class="space-y-2.5">
+          ${q.options.map((opt, i) => `
+            <button onclick="checkAnswer(${i})" class="w-full text-left p-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs sm:text-sm font-semibold text-slate-200 transition">
+              ${opt}
+            </button>
+          `).join('')}
+        </div>
+        <div id="quizFeedback" class="text-sm font-bold"></div>
+      `;
+    }
+
+    function checkAnswer(idx) {
+      const q = quizzes[state.quizIdx % quizzes.length];
+      const fb = document.getElementById('quizFeedback');
+      if (idx === q.answer) {
+        state.xp += 50;
+        state.done += 1;
+        updateStats();
+        fb.innerHTML = '<span class="text-emerald-400">🎉 Spot on! +50 XP! Loading next challenge...</span>';
+        setTimeout(() => { state.quizIdx++; renderQuiz(); }, 1200);
+      } else {
+        fb.innerHTML = '<span class="text-rose-400">❌ Not quite! Think about staying calm & curious. Try again!</span>';
+      }
+    }
+
+    function openLeaderboard() {
+      const board = [
+        { name: 'Rafiul Islam 🇧🇩', xp: 1450 },
+        { name: 'Alex Carter 🇺🇸', xp: 1200 },
+        { name: 'Sadia Rahman 🇧🇩', xp: 980 },
+        { name: state.name, xp: state.xp }
+      ].sort((a, b) => b.xp - a.xp);
+
+      document.getElementById('lbList').innerHTML = board.map((p, i) => `
+        <div class="flex items-center justify-between p-2.5 rounded-xl ${p.name === state.name ? 'bg-emerald-500/20 border border-emerald-500/40' : 'bg-slate-900'}">
+          <div class="flex items-center gap-2.5">
+            <span class="font-extrabold text-sm ${i < 3 ? 'text-amber-400' : 'text-slate-400'}">#${i + 1}</span>
+            <span class="text-xs font-bold text-white">${p.name}</span>
+            ${i < 3 ? '<span class="text-[10px] bg-amber-500/20 text-amber-300 px-1.5 py-0.5 rounded">Ad-Free</span>' : ''}
+          </div>
+          <span class="text-xs font-extrabold text-emerald-400">${p.xp} XP</span>
+        </div>
+      `).join('');
+      document.getElementById('lbModal').classList.remove('hidden');
+    }
+
+    function closeLeaderboard() { document.getElementById('lbModal').classList.add('hidden'); }
+    function savePlayerName() {
+      const val = document.getElementById('playerNameInput').value.trim();
+      if (val) { state.name = val; localStorage.setItem('cq_name', val); openLeaderboard(); }
+    }
+
+    init();
+  </script>
+</body>
+</html>
