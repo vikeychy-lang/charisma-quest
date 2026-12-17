@@ -1,28 +1,30 @@
 'use strict';
 const T = {
-  lessons: ['Lessons', 'পাঠ'], quiz: ['Boss Quiz', 'বস কুইজ'], log: ['Mistake Log', 'ভুলের খাতা'], board: ['Leaderboard', 'লিডারবোর্ড'], coach: ['AI Coach', 'এআই কোচ'],
-  xp: ['Total XP', 'মোট XP'], streak: ['Day streak', 'টানা দিন'], rank: ['Demo rank', 'ডেমো র‍্যাঙ্ক'], login: ['Login / Save Progress', 'লগইন / অগ্রগতি সংরক্ষণ'],
-  p0: ['Communication & Presentation', 'যোগাযোগ ও উপস্থাপনা'], p1: ['Self-Respect & Boundaries', 'আত্মসম্মান ও সীমারেখা'], p2: ['Human Psychology', 'মানব মনস্তত্ত্ব'], p3: ['Sales Mastery', 'বিক্রয় দক্ষতা'],
-  stage: ['Stage', 'ধাপ'], done: ['Completed', 'সম্পন্ন'], weak: ['❌ Weak response', '❌ দুর্বল উত্তর'], strong: ['✅ PersonaPro response', '✅ PersonaPro উত্তর'], principle: ['💡 Why it works', '💡 কেন কাজ করে'],
-  listen: ['🔊 Listen', '🔊 শুনুন'], master: ['✔ Mark mastered', '✔ আয়ত্ত হয়েছে'], mastered: ['✅ Mastered', '✅ আয়ত্ত'], locked: ['🔒 Complete the previous lesson first', '🔒 আগের পাঠটি আগে শেষ করুন'],
-  eye: ['Eye contact', 'চোখে চোখ'], posture: ['Upright posture', 'সোজা ভঙ্গি'], plus: ['+25 XP', '+২৫ XP'], stageDone: ['🎉 Stage complete!', '🎉 ধাপ সম্পন্ন!'],
-  correct: ['Correct! +25 XP', 'সঠিক! +২৫ XP'], wrong: ['Saved to Mistake Log', 'ভুলের খাতায় রাখা হলো'], allDone: ['No questions left. Check your Mistake Log.', 'আর কোনো প্রশ্ন নেই। ভুলের খাতা দেখুন।'],
-  yours: ['❌ Your answer', '❌ আপনার উত্তর'], weakWhy: ['🧠 Why yours was weak', '🧠 আপনারটি কেন দুর্বল'], retry: ['Re-practice & clear', 'মুছে আবার অনুশীলন করুন'], empty: ['No mistakes yet. Try the Boss Quiz.', 'এখনও কোনো ভুল নেই। বস কুইজ দিন।'],
-  demo: ['Local Leaderboard (Demo): sample users, not real global ranks.', 'স্থানীয় লিডারবোর্ড (ডেমো): এরা নমুনা ব্যবহারকারী, আসল বৈশ্বিক র‍্যাঙ্ক নয়।'], name: ['Name', 'নাম'], you: ['You', 'আপনি'], avatar: ['Avatar', 'অবতার'],
-  export: ['Export code', 'কোড এক্সপোর্ট'], import: ['Import & merge', 'ইমপোর্ট করে মেলান'], bad: ['Invalid or too large code', 'কোডটি ভুল বা অতিরিক্ত বড়'], ok: ['Progress merged', 'অগ্রগতি যুক্ত হলো'],
-  reset: ['Reset all', 'সব মুছুন'], sure: ['Delete all progress on this device?', 'এই ডিভাইসের সব অগ্রগতি মুছবেন?'], close: ['Close', 'বন্ধ করুন'], nosave: ['Could not save on this device.', 'এই ডিভাইসে সংরক্ষণ করা গেল না।'],
-  install: ['Install: Android Chrome ⋮ menu → Add to Home screen. iPhone Safari: Share → Add to Home Screen.', 'ইনস্টল: Android Chrome-এর ⋮ মেনু → Add to Home screen। iPhone Safari: Share → Add to Home Screen।'],
-  say: ['Type or speak your line', 'আপনার কথা লিখুন বা বলুন'], send: ['Send', 'পাঠান'], mic: ['🎤 Speak', '🎤 বলুন'], nomic: ['Voice input is unavailable. Please type.', 'ভয়েস ইনপুট চলছে না। লিখে দিন।'],
-  down: ['AI service unavailable. Try ChatGPT or Gemini.', 'এআই সেবা পাওয়া যাচ্ছে না। ChatGPT বা Gemini ব্যবহার করুন।'], gpt: ['Open in ChatGPT', 'ChatGPT-তে খুলুন'], gem: ['Open in Gemini', 'Gemini-তে খুলুন'],
-  copyFail: ['Copy failed. Copy the selected text yourself.', 'কপি হয়নি। নির্বাচিত লেখাটি নিজে কপি করুন।'], novoice: ['Speech failed. Check volume or install a voice.', 'অডিও চলেনি। ভলিউম দেখুন বা ভয়েস ইনস্টল করুন।'],
-  key: ['Pollinations publishable key (optional)', 'Pollinations পাবলিশেবল কী (ঐচ্ছিক)'], privacy: ['Messages go to Pollinations, a third party. Don’t share private details.', 'আপনার বার্তা তৃতীয় পক্ষ Pollinations-এ যায়। ব্যক্তিগত তথ্য দেবেন না।'],
-  presentation: ['Presentation practice', 'প্রেজেন্টেশন অনুশীলন'], interview: ['Job interview', 'চাকরির ইন্টারভিউ'], sales: ['Sales pitch', 'সেলস পিচ'], boundary: ['Boundary setting', 'সীমা নির্ধারণ']
+  lessons: ['Path', 'পাথ'], quiz: ['Quiz', 'কুইজ'], log: ['Mistakes', 'ভুলের খাতা'], board: ['Rank', 'র‍্যাঙ্ক'], coach: ['AI Coach', 'এআই কোচ'],
+  xp: ['XP', 'XP'], streak: ['Streak', 'স্টিক'], rank: ['Rank', 'র‍্যাঙ্ক'], login: ['Account', 'একাউন্ট'],
+  p0: ['Comm', 'যোগাযোগ'], p1: ['Respect', 'আত্মসম্মান'], p2: ['Psych', 'মনস্তত্ত্ব'], p3: ['Sales', 'বিক্রয়'],
+  stage: ['Stage', 'ধাপ'], done: ['Done', 'সম্পন্ন'], weak: ['❌ Avoid saying', '❌ যা বলবেন না'], strong: ['✅ Say this (PersonaPro)', '✅ যা বলবেন (PersonaPro)'], principle: ['💡 Why it works', '💡 কেন কাজ করে'],
+  listen: ['🔊 Listen', '🔊 শুনুন'], master: ['✔ Complete Lesson (+25 XP)', '✔ লেসন শেষ করুন (+২৫ XP)'], mastered: ['✅ Mastered', '✅ আয়ত্ত হয়েছে'], locked: ['🔒 Finish previous lesson first', '🔒 আগের পাঠটি আগে শেষ করুন'],
+  back: ['← Back to Path', '← পাথে ফিরে যান'], share: ['🚀 Share Achievement', '🚀 অর্জন শেয়ার করুন'], shared: ['Achievement copied! Paste it on social media.', 'অর্জন কপি হয়েছে! সোশ্যাল মিডিয়ায় শেয়ার করুন।'],
+  eye: ['Eye contact', 'চোখে চোখ'], posture: ['Upright posture', 'সোজা ভঙ্গি'], plus: ['+25 XP Earned!', '+২৫ XP অর্জন!'], stageDone: ['🎉 Stage Complete!', '🎉 ধাপ সম্পন্ন!'],
+  correct: ['Correct! +25 XP', 'সঠিক! +২৫ XP'], wrong: ['Saved to Mistakes', 'ভুলের খাতায় রাখা হলো'], allDone: ['All caught up! Check Mistakes.', 'সব শেষ! ভুলের খাতা দেখুন।'],
+  yours: ['❌ Your answer', '❌ আপনার উত্তর'], weakWhy: ['🧠 Why it was weak', '🧠 কেন দুর্বল ছিল'], retry: ['Re-practice', 'আবার অনুশীলন'], empty: ['No mistakes yet. Great job!', 'কোনো ভুল নেই। দারুণ!'],
+  demo: ['Top Learners (Demo Mode — connect Firebase for live chat & global ranks).', 'শীর্ষ শিক্ষার্থী (ডেমো — লাইভ চ্যাট ও গ্লোবাল র‍্যাঙ্কের জন্য Firebase লাগবে)।'], name: ['Name', 'নাম'], you: ['You', 'আপনি'], avatar: ['Avatar', 'অবতার'],
+  export: ['Export code', 'কোড এক্সপোর্ট'], import: ['Import & merge', 'ইমপোর্ট করুন'], bad: ['Invalid code', 'কোডটি ভুল'], ok: ['Progress merged', 'অগ্রগতি যুক্ত হলো'],
+  reset: ['Reset all', 'সব মুছুন'], sure: ['Delete all progress on this device?', 'এই ডিভাইসের সব অগ্রগতি মুছবেন?'], close: ['Close', 'বন্ধ করুন'], nosave: ['Could not save.', 'সংরক্ষণ করা যায়নি।'],
+  install: ['Install App: Chrome ⋮ → Add to Home screen | iPhone Safari → Share → Add to Home Screen.', 'ইনস্টল: Chrome ⋮ → Add to Home screen | iPhone Safari → Share → Add to Home Screen।'],
+  say: ['Type or speak your line', 'আপনার কথা লিখুন বা বলুন'], send: ['Send', 'পাঠান'], mic: ['🎤 Speak', '🎤 বলুন'], nomic: ['Voice unavailable. Please type.', 'ভয়েস চলছে না। লিখে দিন।'],
+  down: ['AI unavailable. Try ChatGPT or Gemini.', 'এআই পাওয়া যাচ্ছে না। ChatGPT বা Gemini ব্যবহার করুন।'], gpt: ['Open ChatGPT', 'ChatGPT-তে খুলুন'], gem: ['Open Gemini', 'Gemini-তে খুলুন'],
+  copyFail: ['Copy failed.', 'কপি হয়নি।'], novoice: ['Audio unavailable.', 'অডিও চলেনি।'],
+  key: ['Pollinations key (optional)', 'Pollinations কী (ঐচ্ছিক)'], privacy: ['Messages go to Pollinations. Do not share private info.', 'বার্তা Pollinations-এ যায়। ব্যক্তিগত তথ্য দেবেন না।'],
+  presentation: ['Presentation', 'প্রেজেন্টেশন'], interview: ['Job interview', 'ইন্টারভিউ'], sales: ['Sales pitch', 'সেলস পিচ'], boundary: ['Boundaries', 'সীমারেখা']
 };
+
 const $ = q => document.querySelector(q);
 const KEY = 'personapro_v1', AVATARS = ['🦊', '🐯', '🦉', '🐼'];
 const IDS = LESSON_DATABASE.map(l => l.lessonId);
 const byId = id => LESSON_DATABASE.find(l => l.lessonId === id);
-let S, view = 'lessons', pillar = 0, focusId = '', chat = [], coachMode = 'presentation', busy = false, timer;
+let S, view = 'lessons', pillar = 0, activeLessonId = null, focusId = '', chat = [], coachMode = 'presentation', busy = false, timer;
 
 function clean(o) {
   o = o && typeof o === 'object' ? o : {};
@@ -57,15 +59,13 @@ const btn = (p, onclick, props = {}) => el('button', { type: 'button', onclick, 
 function toast(p) {
   const t = $('#toast');
   t.replaceChildren(tx(p)); t.hidden = false;
-  clearTimeout(timer); timer = setTimeout(() => { t.hidden = true; }, 4000);
+  clearTimeout(timer); timer = setTimeout(() => { t.hidden = true; }, 3500);
 }
-// Dates use the device's local time, so the streak rolls over at local midnight.
+
 const day = n => { const d = new Date(); d.setDate(d.getDate() + n); return d.toLocaleDateString('en-CA'); };
-const xp = () => 25 * (S.done.length + S.quiz.length); // derived from unique IDs: never double-awarded
+const xp = () => 25 * (S.done.length + S.quiz.length);
 const streak = () => S.last === day(0) || S.last === day(-1) ? S.streak : 0;
 function touch() { if (S.last !== day(0)) { S.streak = S.last === day(-1) ? S.streak + 1 : 1; S.last = day(0); } }
-// Firebase hook: after Auth sign-in, mirror S to Firestore users/{uid}. A server must compute
-// ranks before any VIP ad-free perk; this client-only build never shows it.
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch { toast(T.nosave); } }
 function commit() { save(); render(); }
 
@@ -76,13 +76,24 @@ function board() {
     .sort((a, b) => b.points - a.points || b.me - a.me);
 }
 
+function shareAchievement() {
+  const rank = board().findIndex(r => r.me) + 1;
+  const text = `I am leveling up on PersonaPro! ⭐ ${xp()} XP | 🔥 ${streak()} Day Streak | 🏅 Rank #${rank} | ${location.href}`;
+  if (navigator.share) {
+    navigator.share({ title: 'PersonaPro Achievement', text, url: location.href }).catch(() => {});
+  } else if (navigator.clipboard) {
+    navigator.clipboard.writeText(text).then(() => toast(T.shared)).catch(() => toast(T.copyFail));
+  } else {
+    toast(T.copyFail);
+  }
+}
+
 function diagram(l) {
   const gesture = [l.svgDiagram.gestureEN, l.svgDiagram.gestureBN];
   const label = (p, y) => (S.lang === 'mix' ? [['en', p[0]], ['bn', p[1]]] : [[S.lang, p[S.lang === 'en' ? 0 : 1]]])
     .map(([g, t], i) => `<text x="150" y="${y + i * 13}" lang="${g}">${t}</text>`).join('');
-  const alt = str([`Two people facing each other: eye contact, upright posture, ${gesture[0]}`, `মুখোমুখি দুজন: চোখে চোখ, সোজা ভঙ্গি, ${gesture[1]}`]);
+  const alt = str([`Eye contact, upright posture, ${gesture[0]}`, `চোখে চোখ, সোজা ভঙ্গি, ${gesture[1]}`]);
   const box = el('div');
-  // Only static lesson strings are inserted here, never user input.
   box.innerHTML = `<svg viewBox="0 0 300 182" role="img"><title>${alt}</title><g fill="none" stroke="#10b981" stroke-width="4" stroke-linecap="round"><circle cx="60" cy="55" r="14"/><path d="M60 69v50l-14 30M60 119l14 30M60 85l45 14"/><circle cx="240" cy="55" r="14"/><path d="M240 69v50l-14 30M240 119l14 30M240 85l-45 14"/></g><path fill="none" stroke="#f59e0b" stroke-width="2" d="M84 55h132M92 49l-8 6 8 6M208 49l8 6-8 6M25 45v100M20 52l5-7 5 7M20 138l5 7 5-7"/>${label(T.eye, 28)}${label(gesture, 112)}${label(T.posture, 165)}</svg>`;
   return box;
 }
@@ -98,61 +109,111 @@ function speak(l) {
     u.lang = g === 'bn' ? 'bn-BD' : 'en-US';
     const voice = voices.find(v => v.lang.toLowerCase().startsWith(g));
     if (voice) u.voice = voice; else if (voices.length && g === 'bn') toast(T.novoice);
-    u.onerror = e => { if (!['canceled', 'interrupted'].includes(e.error)) toast(T.novoice); };
     synth.speak(u);
   });
 }
 
 function master(l) {
   if (S.done.includes(l.lessonId)) return;
-  S.done.push(l.lessonId); touch(); commit();
+  S.done.push(l.lessonId); touch();
+  activeLessonId = null;
+  commit();
   const complete = LESSON_DATABASE.filter(x => x.pillar === l.pillar && x.stage === l.stage).every(x => S.done.includes(x.lessonId));
   toast(complete ? T.stageDone : T.plus);
 }
 
+// CLEAN DUOLINGO-STYLE PATH + FOCUSED LESSON VIEW
 function lessonsView(v) {
   const list = LESSON_DATABASE.filter(l => l.pillar === pillar);
+  // Top 4 short VIP tabs
+  v.append(el('div', { className: 'row', style: 'justify-content:space-between;margin-bottom:12px;' },
+    ...[0, 1, 2, 3].map(i => btn(T['p' + i], () => { pillar = i; activeLessonId = null; render(); }, {
+      'aria-pressed': String(i === pillar),
+      style: `flex:1;min-width:65px;text-align:center;font-weight:700;border-radius:12px;padding:10px 6px;`
+    }))
+  ));
+
+  if (!list.length) {
+    v.append(el('div', { className: 'card' }, block(['Lessons for this pillar coming soon!', 'এই বিভাগের লেসন খুব শীঘ্রই আসছে!'])));
+    return;
+  }
+
+  // If a lesson node is clicked, show focused single-lesson screen
+  if (activeLessonId) {
+    const l = byId(activeLessonId);
+    if (l) {
+      const done = S.done.includes(l.lessonId);
+      v.append(
+        el('div', { className: 'row', style: 'margin-bottom:8px;' }, btn(T.back, () => { activeLessonId = null; render(); })),
+        el('article', { className: 'card', style: 'border-radius:16px;padding:16px;' },
+          block([l.titleEN, l.titleBN], 'h2'),
+          diagram(l),
+          block([l.hookEN, l.hookBN]),
+          tx(T.weak, 'h3'), block([l.weakEN, l.weakBN]),
+          tx(T.strong, 'h3'), block([l.strongEN, l.strongBN]),
+          tx(T.principle, 'h3'), block([l.principleEN, l.principleBN]),
+          el('div', { className: 'row', style: 'margin-top:14px;' },
+            btn(T.listen, () => speak(l)),
+            btn(done ? T.mastered : T.master, () => master(l), { className: 'go', disabled: done, style: 'flex:1;font-weight:700;' })
+          )
+        )
+      );
+      return;
+    }
+  }
+
+  // Otherwise show clean Duolingo-style vertical path
   const current = list.find(l => !S.done.includes(l.lessonId)) || list[list.length - 1];
   const stage = list.filter(l => l.stage === current.stage);
   const count = stage.filter(l => S.done.includes(l.lessonId)).length;
   v.append(
-    el('div', { className: 'row' }, ...[0, 1, 2, 3].map(i => btn(T['p' + i], () => { pillar = i; render(); }, { 'aria-pressed': String(i === pillar) }))),
-    el('p', {}, tx(T.stage), ` ${current.stage}: ${count}/${stage.length} `, tx(T.done)),
-    el('progress', { max: stage.length, value: count, 'aria-label': str(T.done) }));
+    el('div', { style: 'margin-bottom:14px;' },
+      el('p', { style: 'margin:4px 0;font-weight:700;' }, tx(T.stage), ` ${current.stage}: ${count}/${stage.length} `, tx(T.done)),
+      el('progress', { max: stage.length, value: count, 'aria-label': str(T.done) })
+    )
+  );
+
+  const path = el('div', { style: 'display:flex;flex-direction:column;gap:10px;' });
   list.forEach((l, i) => {
     const done = S.done.includes(l.lessonId);
     const open = done || i === 0 || S.done.includes(list[i - 1].lessonId);
-    const card = el('article', { className: 'card' }, block([l.titleEN, l.titleBN], 'h2'));
-    if (!open) card.append(block(T.locked));
-    else {
-      card.append(diagram(l), block([l.hookEN, l.hookBN]));
-      for (const k of ['weak', 'strong', 'principle']) card.append(tx(T[k], 'h3'), block([l[k + 'EN'], l[k + 'BN']]));
-      card.append(el('div', { className: 'row' }, btn(T.listen, () => speak(l)),
-        btn(done ? T.mastered : T.master, () => master(l), { className: 'go', disabled: done })));
-    }
-    v.append(card);
+    const statusIcon = done ? '✅' : open ? '▶️' : '🔒';
+    const node = el('button', {
+      type: 'button',
+      disabled: !open,
+      onclick: () => { if (open) { activeLessonId = l.lessonId; render(); } },
+      style: `display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:14px 16px;border-radius:16px;border:1px solid ${done ? '#10b981' : open ? '#f59e0b' : '#ffffff22'};background:${done ? '#10b9811a' : open ? '#f59e0b1a' : '#ffffff08'};opacity:${open ? '1' : '0.5'};`
+    },
+      el('span', { style: 'font-size:20px;min-width:28px;text-align:center;' }, statusIcon),
+      el('div', { style: 'flex:1;' },
+        el('div', { style: 'font-size:12px;opacity:0.75;margin-bottom:2px;' }, `Lesson ${i + 1} · Stage ${l.stage}`),
+        el('div', { style: 'font-weight:700;' }, tx([l.titleEN, l.titleBN]))
+      )
+    );
+    path.append(node);
   });
+  v.append(path);
 }
 
-// Option 0 is correct; 1 is the lesson's weak answer; 2-3 are distractors.
 const option = (l, i) => i === 0 ? [l.strongEN, l.strongBN] : i === 1 ? [l.weakEN, l.weakBN] : l.distractors[i - 2];
 function quizView(v) {
   const pending = l => !S.quiz.includes(l.lessonId) && !(l.lessonId in S.mistakes);
   const l = LESSON_DATABASE.find(x => x.lessonId === focusId && pending(x)) || LESSON_DATABASE.find(pending);
   if (!l) { v.append(block(T.allDone)); return; }
   const order = [0, 1, 2, 3].sort(() => Math.random() - 0.5);
-  v.append(el('div', { className: 'card' }, block([l.hookEN, l.hookBN], 'h2'), ...order.map(i => btn(option(l, i), () => {
+  v.append(el('div', { className: 'card', style: 'border-radius:16px;' }, block([l.hookEN, l.hookBN], 'h2'), ...order.map(i => btn(option(l, i), () => {
     if (i) S.mistakes[l.lessonId] = i; else { S.quiz.push(l.lessonId); touch(); }
     commit(); toast(i ? T.wrong : T.correct);
-  }, { className: 'opt b' }))));
+  }, { className: 'opt b', style: 'border-radius:12px;padding:12px;' }))));
 }
 
 function logView(v) {
   const entries = Object.entries(S.mistakes);
-  if (!entries.length) v.append(block(T.empty));
+  if (!entries.length) v.append(el('div', { className: 'card' }, block(T.empty)));
   for (const [id, i] of entries) {
     const l = byId(id);
-    v.append(el('article', { className: 'card' }, block([l.hookEN, l.hookBN], 'h2'),
+    if (!l) continue;
+    v.append(el('article', { className: 'card', style: 'border-radius:16px;' }, block([l.hookEN, l.hookBN], 'h2'),
       tx(T.yours, 'h3'), block(option(l, i)), tx(T.strong, 'h3'), block(option(l, 0)),
       tx(T.weakWhy, 'h3'), block([l.principleEN, l.principleBN]),
       btn(T.retry, () => { delete S.mistakes[id]; focusId = id; view = 'quiz'; commit(); }, { className: 'go' })));
@@ -160,10 +221,16 @@ function logView(v) {
 }
 
 function boardView(v) {
-  v.append(block(T.demo), el('table', {},
-    el('thead', {}, el('tr', {}, ...[['Rank', 'র‍্যাঙ্ক'], T.name, ['XP', 'XP'], T.streak].map(p => tx(p, 'th')))),
-    el('tbody', {}, ...board().map((r, i) => el('tr', { className: r.me ? 'me' : '' },
-      ...[i + 1, `${r.avatar} ${r.name}`, r.points, r.days].map(c => el('td', {}, String(c))))))));
+  v.append(
+    el('div', { className: 'row', style: 'margin-bottom:10px;justify-content:space-between;align-items:center;' },
+      block(T.demo),
+      btn(T.share, shareAchievement, { className: 'go', style: 'border-radius:12px;font-weight:700;' })
+    ),
+    el('table', {},
+      el('thead', {}, el('tr', {}, ...[['Rank', 'র‍্যাঙ্ক'], T.name, ['XP', 'XP'], T.streak].map(p => tx(p, 'th')))),
+      el('tbody', {}, ...board().map((r, i) => el('tr', { className: r.me ? 'me' : '' },
+        ...[i + 1, `${r.avatar} ${r.name}`, r.points, r.days].map(c => el('td', {}, String(c)))))))
+  );
 }
 
 const getKey = () => { try { return sessionStorage.getItem('pp_key') || ''; } catch { return ''; } };
@@ -185,7 +252,7 @@ async function ask(messages) {
         const answer = (await res.json()).choices?.[0]?.message?.content;
         if (answer) return answer;
       }
-    } catch { /* network error or timeout: the loop retries once */ } finally { clearTimeout(limit); }
+    } catch { } finally { clearTimeout(limit); }
   }
   return null;
 }
@@ -230,7 +297,6 @@ function coachView(v) {
     ...(Recognition ? [] : [block(T.nomic)]));
 }
 
-// Sync code: versioned base64 JSON. The hash catches corruption, not deliberate tampering.
 const hash = t => { let h = 2166136261; for (const c of t) h = Math.imul(h ^ c.codePointAt(0), 16777619); return h >>> 0; };
 function encode() {
   const data = JSON.stringify(S);
@@ -254,7 +320,9 @@ function profile() {
   const status = el('p', { role: 'status' });
   dialog.replaceChildren(name,
     el('div', { className: 'row', role: 'group', 'aria-label': str(T.avatar) }, ...AVATARS.map(a => el('button', { type: 'button', 'aria-pressed': String(a === S.avatar), onclick: () => { S.avatar = a; commit(); profile(); } }, a))),
-    el('p', {}, `⭐ ${xp()} XP · 🔥 ${streak()}`), code,
+    el('p', {}, `⭐ ${xp()} XP · 🔥 ${streak()}`),
+    btn(T.share, shareAchievement, { className: 'go', style: 'width:100%;margin-bottom:8px;font-weight:700;' }),
+    code,
     el('div', { className: 'row' },
       btn(T.export, () => { code.value = encode(); code.select(); }),
       btn(T.import, () => { try { merge(decode(code.value)); commit(); status.replaceChildren(tx(T.ok)); } catch { status.replaceChildren(tx(T.bad)); } }),
@@ -270,15 +338,13 @@ function header() {
     .map(([icon, p, n]) => el('span', {}, `${icon} `, tx(p), `: ${n}`)));
 }
 function render() {
-  const at = [...document.querySelectorAll('button')].indexOf(document.activeElement);
   document.documentElement.lang = S.lang === 'bn' ? 'bn' : 'en';
   header();
   $('#login').replaceChildren(`${S.name ? S.avatar : '👤'} `, tx(T.login));
-  $('#nav').replaceChildren(...['lessons', 'quiz', 'log', 'board', 'coach'].map(k => btn(T[k], () => { view = k; render(); }, { 'aria-current': view === k ? 'page' : 'false' })));
+  $('#nav').replaceChildren(...['lessons', 'quiz', 'log', 'board', 'coach'].map(k => btn(T[k], () => { view = k; activeLessonId = null; render(); }, { 'aria-current': view === k ? 'page' : 'false' })));
   const v = $('#view');
   v.replaceChildren();
   ({ lessons: lessonsView, quiz: quizView, log: logView, board: boardView, coach: coachView })[view](v);
-  if (at >= 0) document.querySelectorAll('button')[at]?.focus({ preventScroll: true });
 }
 
 $('#lang').value = S.lang;
