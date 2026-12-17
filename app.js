@@ -9,9 +9,7 @@ const T = {
   eye: ['Eye contact', 'চোখে চোখ'], posture: ['Upright posture', 'সোজা ভঙ্গি'], plus: ['+25 XP Earned!', '+২৫ XP অর্জন!'], stageDone: ['🎉 Stage Complete!', '🎉 ধাপ সম্পন্ন!'],
   correct: ['Correct! +25 XP', 'সঠিক! +২৫ XP'], wrong: ['Saved to Mistakes', 'ভুলের খাতায় রাখা হলো'], allDone: ['All caught up! Check Mistakes.', 'সব শেষ! ভুলের খাতা দেখুন।'],
   yours: ['❌ Your answer', '❌ আপনার উত্তর'], weakWhy: ['🧠 Why it was weak', '🧠 কেন দুর্বল ছিল'], retry: ['Re-practice', 'আবার অনুশীলন'], empty: ['No mistakes yet. Great job!', 'কোনো ভুল নেই। দারুণ!'],
-  function board() {
-  return [{ name: S.name || str(T.you), avatar: S.avatar, points: xp(), days: streak(), me: true }];
-}
+    demo: ['Top Learners (Demo Mode — connect Firebase for live chat & global ranks).', 'শীর্ষ শিক্ষার্থী (ডেমো — লাইভ চ্যাট ও গ্লোবাল র‍্যাঙ্কের জন্য Firebase লাগবে)।'], name: ['Name', 'নাম'], you: ['You', 'আপনি'], avatar: ['Avatar', 'অবতার'],
   export: ['Export code', 'কোড এক্সপোর্ট'], import: ['Import & merge', 'ইমপোর্ট করুন'], bad: ['Invalid code', 'কোডটি ভুল'], ok: ['Progress merged', 'অগ্রগতি যুক্ত হলো'],
   reset: ['Reset all', 'সব মুছুন'], sure: ['Delete all progress on this device?', 'এই ডিভাইসের সব অগ্রগতি মুছবেন?'], close: ['Close', 'বন্ধ করুন'], nosave: ['Could not save.', 'সংরক্ষণ করা যায়নি।'],
   install: ['Install App: Chrome ⋮ → Add to Home screen | iPhone Safari → Share → Add to Home Screen.', 'ইনস্টল: Chrome ⋮ → Add to Home screen | iPhone Safari → Share → Add to Home Screen।'],
