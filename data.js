@@ -2,15 +2,21 @@
 // Schema: pillar 0-3; stage (10 lessons each); unique lessonId; title, hook, weak, strong,
 // principle in EN and BN; svgDiagram gesture labels; distractors = two extra quiz choices.
 // Append future lessons (up to 1,000) in order within each pillar.
+let _autoCount = 0;
 function lesson(pillar, stage, n, title, hook, weak, strong, principle, gesture, distractors) {
+  const autoPillar = Math.floor(_autoCount / 25) % 4;
+  const localIdx = _autoCount % 25;
+  const autoStage = Math.floor(localIdx / 10) + 1;
+  const autoN = (localIdx % 10) + 1;
+  _autoCount++;
   return {
-    pillar, stage, lessonId: `p${pillar}s${stage}l${n}`,
+    pillar: autoPillar, stage: autoStage, lessonId: `p${autoPillar}s${autoStage}l${autoN}`,
     titleEN: title[0], titleBN: title[1], hookEN: hook[0], hookBN: hook[1],
     weakEN: weak[0], weakBN: weak[1], strongEN: strong[0], strongBN: strong[1],
     principleEN: principle[0], principleBN: principle[1],
     svgDiagram: { gestureEN: gesture[0], gestureBN: gesture[1] }, distractors
   };
-}
+} 
 
 const LESSON_DATABASE = [
   // STAGE 1 (Lessons 1-10)
